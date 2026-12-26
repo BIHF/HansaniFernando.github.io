@@ -11,10 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const typedTextSpan = document.getElementById('typedText');
   const textArray = [
     "Information Systems Undergraduate",
-    "Full Stack Developer",
-    "Problem Solver"
+    "Aspiring Project Manager",
+    "Aspiring Business Analyst",
+    "Software QA Enthusiast",
+    "Software Development Enthusiast"
   ];
-  const typingDelay = 90;
+  const typingDelay = 85;
   const erasingDelay = 45;
   const newTextDelay = 1800;
   let textArrayIndex = 0;
@@ -38,14 +40,22 @@ document.addEventListener('DOMContentLoaded', () => {
       charIndex--;
       setTimeout(erase, erasingDelay);
     } else {
-      textArrayIndex++;
-      if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-      setTimeout(type, typingDelay + 300);
+      textArrayIndex = (textArrayIndex + 1) % textArray.length;
+      setTimeout(type, typingDelay + 250);
     }
   }
 
   if (typedTextSpan && textArray.length) {
-    setTimeout(type, 600);
+    // Respect user's reduced-motion preference
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      typedTextSpan.textContent = textArray[0];
+    } else {
+      // Start smoothly from the pre-rendered initial text to avoid flicker
+      typedTextSpan.textContent = textArray[0];
+      charIndex = textArray[0].length;
+      setTimeout(erase, newTextDelay);
+    }
   }
 
   // ------------------------------------------------------------------------
@@ -54,31 +64,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
 
+  function setMenuState(isOpen) {
+    if (!navToggle || !navMenu) return;
+    navMenu.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    const icon = navToggle.querySelector('i');
+    if (icon) {
+      icon.classList.toggle('fa-bars', !isOpen);
+      icon.classList.toggle('fa-xmark', isOpen);
+    }
+  }
+
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-      const icon = navToggle.querySelector('i');
-      if (icon) {
-        if (navMenu.classList.contains('open')) {
-          icon.classList.remove('fa-bars');
-          icon.classList.add('fa-xmark');
-        } else {
-          icon.classList.remove('fa-xmark');
-          icon.classList.add('fa-bars');
-        }
-      }
+      setMenuState(!navMenu.classList.contains('open'));
     });
 
     // Close menu when clicking any nav link
-    document.querySelectorAll('.nav-menu a').forEach(link => {
+    navMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         if (navMenu.classList.contains('open')) {
-          navMenu.classList.remove('open');
-          const icon = navToggle.querySelector('i');
-          if (icon) {
-            icon.classList.remove('fa-xmark');
-            icon.classList.add('fa-bars');
-          }
+          setMenuState(false);
         }
       });
     });
@@ -87,13 +93,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', (e) => {
       if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
         if (navMenu.classList.contains('open')) {
-          navMenu.classList.remove('open');
-          const icon = navToggle.querySelector('i');
-          if (icon) {
-            icon.classList.remove('fa-xmark');
-            icon.classList.add('fa-bars');
-          }
+          setMenuState(false);
         }
+      }
+    });
+
+    // Close menu on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+        setMenuState(false);
+        navToggle.focus();
       }
     });
   }
@@ -132,21 +141,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     sections.forEach(current => {
       const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 100;
+      const sectionTop = current.offsetTop - 110;
       const sectionId = current.getAttribute('id');
 
       if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
         navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${sectionId}`) {
-            link.classList.add('active');
-          }
+          link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`);
         });
       }
     });
   }
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
 
   // ------------------------------------------------------------------------
   // 5. Back-to-Top Button
@@ -154,11 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const backToTopBtn = document.getElementById('backToTop');
   if (backToTopBtn) {
     window.addEventListener('scroll', () => {
-      if (window.pageYOffset > 350) {
-        backToTopBtn.classList.add('show');
-      } else {
-        backToTopBtn.classList.remove('show');
-      }
+      backToTopBtn.classList.toggle('show', window.pageYOffset > 350);
     }, { passive: true });
 
     backToTopBtn.addEventListener('click', () => {
@@ -172,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // --------------------------------------------------------------------------
-// 7. Contact Form Submission
+// 6. Contact Form Submission
 // --------------------------------------------------------------------------
 function handleContactSubmit(event) {
   event.preventDefault();

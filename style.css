@@ -50,6 +50,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  overflow-x: clip;
 }
 
 body {
@@ -61,7 +62,16 @@ body {
   color: var(--text-main);
   line-height: 1.65;
   min-height: 100vh;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
 }
 
 .container {
@@ -237,16 +247,21 @@ a:hover {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .nav-link {
-  padding: 6px 12px;
+  padding: 6px 10px;
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.87rem;
   font-weight: 500;
   border-radius: var(--radius-sm);
   transition: var(--transition);
+  white-space: nowrap;
+}
+
+.nav-btn {
+  margin-left: 6px;
 }
 
 .nav-link:hover, .nav-link.active {
@@ -471,7 +486,7 @@ a:hover {
   font-size: 1.02rem;
   line-height: 1.85;
   color: var(--text-main);
-  text-align: justify;
+  text-align: left;
   margin: 0;
 }
 
@@ -522,7 +537,7 @@ a:hover {
   color: #ffffff;
 }
 
-.about-card-content {
+.about-card-body {
   display: flex;
   flex-direction: column;
 }
@@ -547,11 +562,81 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   4. What I Do Section
+   4. Education Section
+   -------------------------------------------------------------------------- */
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.education-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.education-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.education-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.education-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-light);
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.education-period {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-light);
+  background: var(--accent-subtle);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.education-degree {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.education-institution {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. What I Do Section
    -------------------------------------------------------------------------- */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -595,11 +680,11 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   5. Skills Section
+   6. Technical & Soft Skills Section
    -------------------------------------------------------------------------- */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -613,24 +698,27 @@ a:hover {
 
 .skill-group:hover {
   border-color: var(--border-hover);
+  transform: translateY(-2px);
 }
 
 .skill-group-header {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border-color);
 }
 
 .skill-group-header i {
   color: var(--accent-light);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  flex-shrink: 0;
 }
 
 .skill-group-header h3 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
 }
 
 .skill-badges {
@@ -643,19 +731,19 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 7px 12px;
   background: rgba(30, 41, 59, 0.6);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   color: var(--text-main);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 500;
   transition: var(--transition);
 }
 
 .skill-badge i {
   color: var(--accent-light);
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .skill-badge:hover {
@@ -665,12 +753,78 @@ a:hover {
   transform: translateY(-2px);
 }
 
+/* Soft Skills */
+.soft-skills-wrap {
+  margin-top: 52px;
+}
+
+.sub-section-title-wrap {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.sub-section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-white);
+  display: inline-block;
+}
+
+.sub-section-title::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 3px;
+  background-color: var(--accent);
+  margin: 8px auto 0;
+  border-radius: var(--radius-full);
+}
+
+.soft-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.soft-skill-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  color: var(--text-white);
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.soft-skill-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.soft-skill-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-light);
+  font-size: 1.1rem;
+}
+
 /* --------------------------------------------------------------------------
-   6. Featured Projects Section
+   7. Featured Projects Section
    -------------------------------------------------------------------------- */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
 }
 
@@ -693,13 +847,15 @@ a:hover {
 .project-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 12px;
   margin-bottom: 18px;
 }
 
 .project-icon {
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   border-radius: var(--radius-sm);
   background: var(--accent-subtle);
   display: flex;
@@ -709,17 +865,71 @@ a:hover {
   font-size: 1.3rem;
 }
 
+.project-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
 .project-badge {
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-muted);
   background: #1f293d;
   padding: 4px 10px;
   border-radius: var(--radius-full);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.badge-ongoing {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.38);
+  color: #4ade80;
+}
+
+.ongoing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulseOngoing 2s ease-in-out infinite;
+}
+
+@keyframes pulseOngoing {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.project-meta {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--accent-light);
+  margin-bottom: 6px;
 }
 
 .project-title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
   margin-bottom: 10px;
 }
 
@@ -727,8 +937,25 @@ a:hover {
   font-size: 0.92rem;
   color: var(--text-muted);
   line-height: 1.6;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   flex-grow: 1;
+}
+
+.project-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  margin-bottom: 16px;
+  width: fit-content;
+  max-width: 100%;
+  line-height: 1.35;
 }
 
 .project-tech {
@@ -752,6 +979,58 @@ a:hover {
   display: flex;
   gap: 10px;
   margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   8. Leadership & Volunteering Section
+   -------------------------------------------------------------------------- */
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.leadership-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  transition: var(--transition);
+}
+
+.leadership-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.leadership-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-light);
+  font-size: 1.35rem;
+}
+
+.leadership-title {
+  font-size: 1.12rem;
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+
+.leadership-org {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
 }
 
 /* --------------------------------------------------------------------------
@@ -1026,33 +1305,7 @@ a:hover {
 /* --------------------------------------------------------------------------
    Responsive Breakpoints
    -------------------------------------------------------------------------- */
-@media (max-width: 960px) {
-  .hero-container {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .hero-subtitle {
-    justify-content: center;
-  }
-
-  .hero-buttons {
-    justify-content: center;
-  }
-
-  .hero-socials {
-    justify-content: center;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 1040px) {
   .nav-toggle {
     display: block;
   }
@@ -1082,17 +1335,87 @@ a:hover {
 
   .nav-btn {
     width: 100%;
+    margin-left: 0;
     margin-top: 6px;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 960px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    justify-content: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-socials {
+    justify-content: center;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .education-grid,
+  .services-grid,
+  .skills-grid,
+  .soft-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 48px 0 40px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
   .hero-title {
     font-size: 2.1rem;
   }
 
+  .hero-subtitle {
+    font-size: 1.05rem;
+  }
+
   .section-title {
     font-size: 1.7rem;
+  }
+
+  .about-paragraph {
+    text-align: left;
+  }
+
+  .education-grid,
+  .services-grid,
+  .skills-grid,
+  .soft-skills-grid,
+  .leadership-grid,
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-badges {
+    justify-content: flex-start;
   }
 
   .hero-buttons {
