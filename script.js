@@ -10,11 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ------------------------------------------------------------------------
   const typedTextSpan = document.getElementById('typedText');
   const textArray = [
-    "Information Systems Undergraduate",
-    "Aspiring Project Manager",
-    "Aspiring Business Analyst",
-    "Software QA Enthusiast",
-    "Software Development Enthusiast"
+    "Information Systems Undergraduate"
   ];
   const typingDelay = 85;
   const erasingDelay = 45;
